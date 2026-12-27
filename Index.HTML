@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify Premium | Shadid</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;
+}
+.container{
+ width:100%;max-width:480px;background:#151515;
+ border:1px solid #292929;border-radius:22px;
+ padding:30px;box-shadow:0 15px 50px #0008;
+}
+.logo{font-size:25px;font-weight:bold;color:#1ed760}
+.logo span{color:white}
+h1{font-size:27px;margin:25px 0 10px}
+.sub{color:#aaa;line-height:1.6;font-size:14px}
+.progress{display:flex;gap:7px;margin:25px 0}
+.progress div{height:5px;flex:1;background:#333;border-radius:10px}
+.progress .active{background:#1ed760}
+.step{display:none}
+.step.active{display:block}
+input{
+ width:100%;padding:15px;background:#222;
+ border:1px solid #444;border-radius:10px;
+ color:white;font-size:14px;margin:18px 0;
+ outline:none;
+}
+button,.linkbtn{
+ display:block;width:100%;padding:15px;
+ border:0;border-radius:30px;background:#1ed760;
+ color:#000;font-weight:bold;font-size:15px;
+ cursor:pointer;text-align:center;text-decoration:none;
+ margin-top:15px;
+}
+button:hover,.linkbtn:hover{background:#18c653}
+.secondary{background:#292929;color:white}
+.task{
+ display:flex;align-items:center;gap:12px;
+ background:#222;padding:15px;border-radius:12px;
+ margin:12px 0;cursor:pointer;
+}
+.task input{width:19px;height:19px;margin:0;accent-color:#1ed760}
+.task label{cursor:pointer;flex:1}
+.note{font-size:12px;color:#999;line-height:1.6;margin-top:20px}
+.small{color:#888;font-size:12px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+ <div class="logo">● <span>Spotify Premium</span></div>
+
+ <div class="progress">
+  <div class="active" id="p1"></div>
+  <div id="p2"></div>
+  <div id="p3"></div>
+  <div id="p4"></div>
+ </div>
+
+ <!-- STEP 1 -->
+ <section class="step active" id="step1">
+  <h1>Welcome! 🎧</h1>
+  <p class="sub">Complete the simple steps below to unlock the Spotify Premium page.</p>
+  <h3>Step 1 — Submit your X post</h3>
+  <p class="sub">Paste the link to your X post below.</p>
+  <input id="postUrl" type="url" placeholder="https://x.com/username/status/...">
+  <button onclick="submitPost()">Continue →</button>
+ </section>
+
+ <!-- STEP 2 -->
+ <section class="step" id="step2">
+  <h1>Follow on X 💚</h1>
+  <p class="sub">Follow my X account to continue.</p>
+  <a class="linkbtn" href="https://x.com/Shadid_Web3" target="_blank" rel="noopener">
+   Follow @Shadid_Web3 ↗
+  </a>
+  <button onclick="goTo(3)">I Followed — Continue</button>
+  <p class="note">Please follow the account before continuing. This is a self-confirmation step, not automatic verification.</p>
+ </section>
+
+ <!-- STEP 3 -->
+ <section class="step" id="step3">
+  <h1>Support Tasks 🚀</h1>
+  <p class="sub">Complete these actions on your submitted X post, then tick each box.</p>
+  <a class="linkbtn secondary" id="postLink" href="#" target="_blank" rel="noopener">Open Your X Post ↗</a>
+
+  <label class="task"><input type="checkbox" class="taskCheck"><span>❤️ Like the post</span></label>
+  <label class="task"><input type="checkbox" class="taskCheck"><span>💬 Comment on the post</span></label>
+  <label class="task"><input type="checkbox" class="taskCheck"><span>🔁 Repost the post</span></label>
+  <label class="task"><input type="checkbox" class="taskCheck"><span>🔖 Bookmark the post</span></label>
+
+  <button onclick="checkTasks()">Unlock Next Step →</button>
+  <p class="note">These checkboxes are self-confirmations. The website does not verify X activity.</p>
+ </section>
+
+ <!-- STEP 4 -->
+ <section class="step" id="step4">
+  <h1>You're All Set! 🎉</h1>
+  <p class="sub">Thanks for your support! You can now visit Spotify's official Premium page.</p>
+  <a class="linkbtn" href="https://www.spotify.com/us/premium/" target="_blank" rel="noopener">
+   Explore Spotify Premium ↗
+  </a>
+  <p class="note">Premium plans, free trials and promotional offers depend on your country and account eligibility. Check the official Spotify page for current terms.</p>
+ </section>
+
+ <div class="small">Made with 💚 by Shadid | Spotify is a trademark of Spotify AB.</div>
+</div>
+
+<script>
+function goTo(number){
+ document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+ document.getElementById('step'+number).classList.add('active');
+ for(let i=1;i<=4;i++){
+  document.getElementById('p'+i).classList.toggle('active',i<=number);
+ }
+}
+
+function submitPost(){
+ const input=document.getElementById('postUrl');
+ try{
+  const url=new URL(input.value.trim());
+  const host=url.hostname.toLowerCase();
+  if(!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(host)){
+   alert('Please enter a valid X post link.');
+   return;
+  }
+  document.getElementById('postLink').href=url.href;
+  goTo(2);
+ }catch(e){
+  alert('Please enter a valid X post link.');
+ }
+}
+
+function checkTasks(){
+ const checks=document.querySelectorAll('.taskCheck');
+ const allDone=[...checks].every(c=>c.checked);
+ if(!allDone){
+  alert('Please tick all four tasks to continue.');
+  return;
+ }
+ goTo(4);
+}
+</script>
+</body>
+</html>
+DDD
